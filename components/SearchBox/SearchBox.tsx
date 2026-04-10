@@ -1,4 +1,5 @@
 'use client';
+
 import { useState } from 'react';
 import css from './SearchBox.module.css';
 
@@ -11,7 +12,6 @@ export default function SearchBox({ onChangeText }: SearchBoxProps) {
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const text = event.target.value;
-
     setSearchText(text);
     onChangeText(text.trim());
   };

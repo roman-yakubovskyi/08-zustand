@@ -1,13 +1,12 @@
 import axios from 'axios';
 import type { Note, NoteFormValues } from '@/types/note';
 
+axios.defaults.baseURL = 'https://notehub-public.goit.study/api';
+
 const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 const myAuthorization = 'Bearer ' + myKey;
 
-axios.defaults.baseURL = 'https://notehub-public.goit.study/api';
 axios.defaults.headers.common['Authorization'] = myAuthorization;
-
-export type NoteTag = 'all' | 'work' | 'personal' | 'todo';
 
 interface GetNotesHttpResponse {
   notes: Note[];
@@ -18,26 +17,51 @@ type GetNotesByIdHttpResponse = Note;
 type DeleteNotesHttpResponse = Note;
 type PostNotesHttpResponse = Note;
 
-export async function fetchNotes({
-  search = '',
-  page = 1,
-  tag = 'all',
-}: {
-  search?: string;
-  page?: number;
-  tag?: NoteTag;
-}): Promise<GetNotesHttpResponse> {
-  const params = {
-    search,
-    page,
-    perPage: 12,
-    ...(tag !== 'all' && { tag }),
+export async function fetchNotes(
+  nameSearch: string,
+  pageCurrent: number = 1
+): Promise<GetNotesHttpResponse> {
+  const options = {
+    params: {
+      search: nameSearch,
+      page: pageCurrent,
+      perPage: 12,
+    },
   };
 
-  const response = await axios.get<GetNotesHttpResponse>('/notes', {
-    params,
-  });
+  const response = await axios.get<GetNotesHttpResponse>('/notes', options);
+  return {
+    notes: response.data.notes,
+    totalPages: response.data.totalPages,
+  };
+}
 
+export async function fetchNotesByTag(
+  nameSearch: string,
+  tag: string = 'all',
+  pageCurrent: number = 1
+): Promise<GetNotesHttpResponse> {
+  let options;
+  if (tag === 'all') {
+    options = {
+      params: {
+        search: nameSearch,
+        page: pageCurrent,
+        perPage: 12,
+      },
+    };
+  } else {
+    options = {
+      params: {
+        search: nameSearch,
+        page: pageCurrent,
+        tag: tag,
+        perPage: 12,
+      },
+    };
+  }
+
+  const response = await axios.get<GetNotesHttpResponse>('/notes', options);
   return {
     notes: response.data.notes,
     totalPages: response.data.totalPages,
@@ -47,29 +71,28 @@ export async function fetchNotes({
 export async function fetchNoteById(
   noteId: string
 ): Promise<GetNotesByIdHttpResponse> {
-  if (!noteId) {
-    throw new Error('Note ID is required to fetch note');
+  if (noteId !== '') {
+    const response = await axios.get<GetNotesByIdHttpResponse>(
+      `/notes/${noteId}`
+    );
+    return response.data;
+  } else {
+    throw new Error('Note ID is required for deletion');
   }
-
-  const response = await axios.get<GetNotesByIdHttpResponse>(
-    `/notes/${noteId}`
-  );
-
-  return response.data;
 }
 
 export async function deleteNote(
   noteId: string
 ): Promise<DeleteNotesHttpResponse> {
-  if (!noteId) {
+  if (noteId !== '') {
+    const response = await axios.delete<DeleteNotesHttpResponse>(
+      `/notes/${noteId}`
+    );
+
+    return response.data;
+  } else {
     throw new Error('Note ID is required for deletion');
   }
-
-  const response = await axios.delete<DeleteNotesHttpResponse>(
-    `/notes/${noteId}`
-  );
-
-  return response.data;
 }
 
 export async function createNote(
@@ -79,6 +102,5 @@ export async function createNote(
     '/notes',
     noteCreate
   );
-
   return response.data;
 }

@@ -7,11 +7,9 @@ import { deleteNote } from '@/lib/api';
 
 interface NoteListProps {
   notes: Note[];
-  currentQuery: string;
-  currentTag: string;
 }
 
-export default function NoteList({ notes, currentQuery }: NoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
   const queryClient = useQueryClient();
 
   const mutationDeleteNote = useMutation({
@@ -21,7 +19,7 @@ export default function NoteList({ notes, currentQuery }: NoteListProps) {
     },
     onSuccess: (noteDelete: Note) => {
       toast.success(`Delete note: ${noteDelete.title} success !`);
-      queryClient.invalidateQueries({ queryKey: ['notes', currentQuery, 1] });
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
     },
     onError: error => {
       toast.error(`Deleted ERROR ${error.message}`);

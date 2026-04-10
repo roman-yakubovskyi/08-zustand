@@ -2,6 +2,7 @@ import css from './SidebarNotes.module.css';
 import Link from 'next/link';
 
 const noteTags = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
+
 const SidebarNotes = async () => {
   return (
     <ul className={css.menuList}>

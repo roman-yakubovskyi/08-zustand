@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import {
   QueryClient,
   HydrationBoundary,
@@ -6,18 +5,42 @@ import {
 } from '@tanstack/react-query';
 import NoteDetailsClient from './NoteDetails.client';
 import { fetchNoteById } from '@/lib/api';
-
-export const metadata: Metadata = {
-  title: 'Note Details',
-};
+import type { Metadata } from 'next';
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const note = await fetchNoteById(id);
+
+  return {
+    title: note.title,
+    description: note.content.slice(0, 150) + '...', // Відрізати перші 150 символів для опису
+
+    openGraph: {
+      title: note.title,
+      description: note.content.slice(0, 150) + '...', // Відрізати перші 150 символів для опису
+      url: `https://08-zustand-livid-six.vercel.app/notes/${id}`,
+      siteName: 'NoteHub',
+      images: [
+        {
+          url: 'notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: `NoteHub picture`,
+        },
+      ],
+      type: 'website',
+    },
+  };
+}
+
 const NoteDetails = async ({ params }: Props) => {
   const { id } = await params;
   const queryClient = new QueryClient();
+
   await queryClient.prefetchQuery({
     queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
