@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: note.title,
-    description: note.content.slice(0, 150) + '...', // Відрізати перші 150 символів для опису
+    description: note.content.slice(0, 150) + '...',
 
     openGraph: {
       title: note.title,
-      description: note.content.slice(0, 150) + '...', // Відрізати перші 150 символів для опису
-      url: `https://08-zustand-livid-six.vercel.app/notes/${id}`,
+      description: note.content.slice(0, 150) + '...',
+      url: `https://08-zustand-f8m2.vercel.app/notes/${id}`,
       siteName: 'NoteHub',
       images: [
         {

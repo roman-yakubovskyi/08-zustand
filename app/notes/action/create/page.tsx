@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: 'Create Note',
   description: 'Create New Note in NoteHub',
   metadataBase: new URL(
-    'https://08-zustand-five-pi-84.vercel.app/notes/action/create'
+    'https://08-zustand-f8m2.vercel.app/notes/action/create'
   ),
   openGraph: {
     title: `Create Note`,
     description: 'Create New Note in NoteHub',
-    url: `https://08-zustand-five-pi-84.vercel.app/notes/action/create`,
+    url: `https://08-zustand-f8m2.vercel.app/notes/action/create`,
     siteName: 'NoteHub',
     images: [
       {

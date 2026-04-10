@@ -4,11 +4,11 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: '404 - Page not found',
   description: 'The page you are looking for does not exist.',
-  metadataBase: new URL('https://08-zustand-five-pi-84.vercel.app/'),
+  metadataBase: new URL('https://08-zustand-f8m2.vercel.app/'),
   openGraph: {
     title: `404 - Page not found`,
     description: 'The page you are looking for does not exist.',
-    url: `https://08-zustand-five-pi-84.vercel.app/`,
+    url: `https://08-zustand-f8m2.vercel.app/`,
     siteName: 'NoteHub',
     images: [
       {
